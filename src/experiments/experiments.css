@@ -1,0 +1,464 @@
+.exp {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 270px minmax(560px, 1fr);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+}
+.exp > aside {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+.exp header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  min-height: 37px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--raised);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.exp header > svg {
+  color: var(--muted);
+}
+.exp header > span,
+.exp-legend > span {
+  flex: 1;
+}
+.exp button,
+.exp select,
+.exp input:not([type='checkbox']):not([type='file']) {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  border-radius: 4px;
+  height: 27px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+}
+.exp button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--raised);
+  cursor: pointer;
+}
+.exp button:hover:enabled,
+.exp select:hover:enabled,
+.exp input:hover:enabled {
+  border-color: #637687;
+}
+.exp :disabled:not(fieldset) {
+  cursor: default;
+  opacity: 0.45;
+}
+.exp button:focus-visible,
+.exp input:focus-visible,
+.exp select:focus-visible,
+.exp canvas:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: -1px;
+}
+.exp input[type='number'] {
+  appearance: textfield;
+  text-align: right;
+  font-family: var(--mono);
+}
+.exp input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+}
+.exp input[type='checkbox'] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--cyan);
+}
+.exp fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.exp label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #c0cbd8;
+  font-weight: 400;
+  min-width: 0;
+  cursor: pointer;
+}
+.exp label.exp-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.exp label select {
+  max-width: 72%;
+  cursor: pointer;
+}
+.exp label.exp-stack select {
+  max-width: 100%;
+  width: 100%;
+}
+.exp select {
+  padding-right: 18px;
+}
+.exp .exp-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.exp h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0;
+}
+.exp .exp-pair,
+.exp .exp-trio,
+.exp .exp-files,
+.exp .exp-algorithms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.exp .exp-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.exp .exp-pair label,
+.exp .exp-trio label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  color: var(--muted);
+}
+.exp .exp-float {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cyan);
+}
+.exp summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.exp details input {
+  width: 100%;
+  margin-top: 6px;
+}
+.exp .exp-algorithms label,
+.exp label.exp-both {
+  justify-content: flex-start;
+  min-height: 18px;
+}
+.exp label.exp-both {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  margin-top: 2px;
+}
+.exp .exp-files {
+  border-bottom: 0;
+}
+.exp .exp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 540px;
+  min-width: 0;
+  padding: 8px;
+}
+.exp-run,
+.exp-chart,
+.exp-values {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 4px;
+}
+.exp-run {
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.exp-run button {
+  padding: 0 10px;
+}
+.exp button.exp-start {
+  background: var(--cyan);
+  color: #0c1b21;
+  border-color: var(--cyan);
+  font-weight: 600;
+}
+.exp button.exp-start:hover:enabled {
+  filter: brightness(1.08);
+}
+.exp-run progress {
+  flex: 1;
+  min-width: 26px;
+  width: 0;
+  height: 6px;
+  accent-color: var(--cyan);
+  background: var(--line);
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.exp-run progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.exp-run progress::-webkit-progress-value {
+  background: var(--cyan);
+}
+.exp-run .exp-state {
+  color: var(--muted);
+  margin: 0 5px;
+  min-width: 58px;
+  text-align: right;
+}
+.exp output {
+  font: 11px var(--mono);
+  color: #c2cedc;
+}
+.exp-run output {
+  padding-left: 5px;
+}
+.exp small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.exp-error,
+.exp-note {
+  font-size: 12px;
+  color: var(--orange);
+  padding: 1px 4px;
+}
+.exp-note {
+  color: var(--yellow);
+}
+.exp-chart,
+.exp-values {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.exp-chart {
+  flex: 1;
+}
+.exp-chart > header {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exp-chart > header label {
+  white-space: nowrap;
+}
+.exp-plot {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #10141a;
+}
+.exp-plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  display: block;
+}
+.exp-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.exp-empty strong {
+  font: 500 13px system-ui;
+  color: var(--text);
+}
+.exp-legend {
+  border-top: 1px solid var(--line);
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 14px;
+  max-height: 72px;
+  overflow: auto;
+}
+.exp-legend output {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.exp-legend button {
+  padding: 0;
+  min-height: 18px;
+  height: auto;
+  border: 0;
+  background: transparent;
+  gap: 0;
+  font-size: 11px;
+}
+.exp-legend button[aria-pressed='false'] {
+  opacity: 0.42;
+}
+.exp-legend button:hover:enabled {
+  text-decoration: underline;
+  border: 0;
+}
+.exp-dot {
+  display: inline-block;
+  width: 15px;
+  flex: none;
+  margin-right: 7px;
+  vertical-align: middle;
+  border-top-width: 2px;
+}
+.exp-values {
+  height: clamp(145px, 22vh, 235px);
+}
+.exp-values > header {
+  min-height: 35px;
+  padding-block: 3px;
+}
+.exp-values output {
+  color: var(--cyan);
+  margin-left: 6px;
+}
+.exp-table {
+  min-height: 0;
+  overflow: auto;
+}
+.exp table {
+  width: 100%;
+  font: 11px var(--mono);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.exp th,
+.exp td {
+  padding: 5px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.exp th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  font: 500 11px system-ui;
+  color: var(--muted);
+}
+.exp th:first-child,
+.exp td:first-child {
+  text-align: left;
+  font: 400 12px system-ui;
+  width: 24%;
+}
+.exp tr:last-child td {
+  border: 0;
+}
+.exp td:nth-child(3) {
+  color: var(--cyan);
+}
+.exp-start-note {
+  text-align: center;
+  color: var(--muted);
+  padding: 22px;
+}
+@media (max-height: 830px) {
+  .exp .exp-section {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .exp .exp-algorithms {
+    row-gap: 5px;
+  }
+  .exp-values {
+    height: 148px;
+  }
+}
+@media (max-width: 1020px) {
+  .exp {
+    grid-template-columns: 240px minmax(560px, 1fr);
+  }
+  .exp .exp-files button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .exp-chart > header select {
+    max-width: 155px;
+  }
+  .exp-run button {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 800px) {
+  .exp {
+    display: block;
+    min-width: 0;
+  }
+  .exp > aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    max-height: 42%;
+  }
+  .exp .exp-main {
+    min-height: 650px;
+    height: 80%;
+    padding: 5px;
+  }
+  .exp-run {
+    flex-wrap: wrap;
+  }
+  .exp-run progress {
+    min-width: 40px;
+  }
+  .exp-chart > header {
+    font-size: 0;
+    gap: 6px;
+  }
+  .exp-chart > header > svg {
+    display: none;
+  }
+  .exp-values > header {
+    flex-wrap: wrap;
+  }
+  .exp-values > header small {
+    display: none;
+  }
+  .exp-chart > header select {
+    max-width: 138px;
+  }
+}
+.exp small.exp-warning {
+  color: var(--yellow);
+  cursor: help;
+}

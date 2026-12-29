@@ -1,0 +1,34 @@
+{
+  "name": "signal-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "node scripts/check-browser.mjs",
+    "test:learning": "node scripts/check-learning.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@types/katex": "^0.16.8",
+    "fft.js": "4.0.4",
+    "katex": "^0.19.4",
+    "lucide-react": "0.546.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "4.7.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.10"
+  }
+}

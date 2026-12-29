@@ -1,0 +1,154 @@
+{
+  "format": "signal-lab-sweep/1",
+  "base": {
+    "fs": 1000000,
+    "n": 32768,
+    "seed": 1042,
+    "snr": 10,
+    "signal": {
+      "modulation": "QPSK",
+      "payload": "Random",
+      "text": "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG",
+      "pattern": "10110100",
+      "length": 8192,
+      "power": -10,
+      "offset": 0,
+      "phase": 0,
+      "deviation": 80000,
+      "index": 0.75,
+      "sps": 8,
+      "pulse": "RRC",
+      "rolloff": 0.35,
+      "subcarriers": 64,
+      "prefix": 16,
+      "spreading": 8,
+      "tone": 1000
+    },
+    "sources": [
+      {
+        "id": 1,
+        "kind": "PN",
+        "enabled": true,
+        "visible": true,
+        "supplied": true,
+        "jsr": 15,
+        "offset": 0,
+        "bandwidth": 200000,
+        "phase": 0,
+        "start": 0,
+        "duration": 0,
+        "duty": 25,
+        "pri": 2,
+        "sweep": 400000,
+        "period": 10,
+        "sequence": "PRNG",
+        "pattern": "11010010",
+        "seed": 7422,
+        "length": 4095,
+        "repeat": false,
+        "chipRate": 250000,
+        "channel": {
+          "loss": 0,
+          "delay": 0,
+          "phase": 0,
+          "offset": 0,
+          "doppler": 0,
+          "fading": "None",
+          "k": 6,
+          "rate": 10,
+          "phaseNoise": 0,
+          "taps": [
+            {
+              "delay": 3,
+              "gain": -4,
+              "phase": 68,
+              "doppler": 0
+            },
+            {
+              "delay": 8,
+              "gain": -7,
+              "phase": -105,
+              "doppler": 0
+            }
+          ]
+        }
+      }
+    ],
+    "channel": {
+      "loss": 0,
+      "delay": 0,
+      "phase": 0,
+      "offset": 0,
+      "doppler": 0,
+      "fading": "None",
+      "k": 6,
+      "rate": 10,
+      "phaseNoise": 0,
+      "taps": []
+    },
+    "rx": {
+      "gain": 0,
+      "agc": false,
+      "bandwidth": 0,
+      "bits": 0,
+      "fullScale": 1,
+      "iqGain": 0,
+      "iqPhase": 0,
+      "dc": 0,
+      "compression": 0
+    },
+    "ref": {
+      "model": "Direct",
+      "seedError": 0,
+      "position": 0,
+      "timing": 0,
+      "gain": 0,
+      "phase": 0,
+      "offset": 0,
+      "ppm": 0,
+      "snr": 150,
+      "availability": 100,
+      "channel": {
+        "loss": 0,
+        "delay": 0,
+        "phase": 0,
+        "offset": 0,
+        "doppler": 0,
+        "fading": "None",
+        "k": 6,
+        "rate": 10,
+        "phaseNoise": 0,
+        "taps": []
+      }
+    },
+    "cancel": {
+      "method": "NLMS",
+      "stage": "Post-ADC",
+      "length": 16,
+      "rate": 0.04,
+      "forgetting": 0.998,
+      "regularization": 0.001,
+      "training": 4096,
+      "adapt": true,
+      "center": 0,
+      "bandwidth": 200000
+    }
+  },
+  "settings": {
+    "axis": "multipath",
+    "min": -30,
+    "max": 0,
+    "step": 3,
+    "metric": "ber",
+    "sourceId": 1,
+    "trials": 5,
+    "seed": 1042,
+    "seeds": "",
+    "methods": [
+      "Scalar",
+      "LS FIR",
+      "NLMS"
+    ],
+    "compareStages": false
+  }
+}
