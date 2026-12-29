@@ -12,32 +12,27 @@ import {
 import { Scope, ink } from './Chart'
 import { adjust, settings, link } from './course'
 import type { Lab, Lesson, Control, Values, View } from './types'
+import { latest } from '../simulation/latest'
 import { Text } from './Text'
 
 function useSimulation(lab: Lab, values: Values) {
-  const worker = useRef<Worker | null>(null)
+  type Input = { lab: Lab['id']; values: Values }
+  type Output = { id: number; view?: View; error?: string }
+  const submit = useRef<((input: Input) => void) | null>(null)
   const [result, set] = useState<{ view?: View; values?: Values; error?: string }>({})
-  const counter = useRef(0)
   useEffect(() => {
     const w = new Worker(new URL('./lab.worker.ts', import.meta.url), { type: 'module' })
     w.onerror = (e) => set({ error: e.message || 'Simulation worker failed to load.' })
-    worker.current = w
+    submit.current = latest<Input, Output>(w, ({ values }, data, settled) => {
+      if (settled || data.view) set({ ...data, values })
+    })
     return () => {
       w.terminate()
-      worker.current = null
+      submit.current = null
     }
   }, [lab])
   useEffect(() => {
-    const w = worker.current!,
-      id = ++counter.current
-    const time = setTimeout(
-      () => w.postMessage({ lab: lab.id, values, id }),
-      lab.id === 'interference' ? 55 : 12,
-    )
-    w.onmessage = ({ data }) => {
-      if (data.id === id) set({ ...data, values })
-    }
-    return () => clearTimeout(time)
+    submit.current?.({ lab: lab.id, values })
   }, [lab, values])
   return { view: result.view, pending: values !== result.values, error: result.error }
 }

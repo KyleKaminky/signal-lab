@@ -14,7 +14,7 @@ VITE_SWEEP_REPORT=1 npm test -- src/tests/paired-benchmarks.test.ts --reporter=v
 
 For production UI verification, start `npm run preview -- --host 127.0.0.1 --port 4173`. In a second terminal run `URL=http://127.0.0.1:4173/ npm run test:browser` and `URL=http://127.0.0.1:4173/ npm run test:learning`. Each test uses a separate headless browser and writes a temporary directory of screenshots and downloads. There is no need to attach an SDR, grant device access or import external IQ.
 
-**Results** · All 202 tests passed across eleven files, including the 113 instrument tests. TypeScript and the Vite production build passed. The build emits independent capture, sweep and teaching workers.
+**Results** · All 205 tests passed across twelve files, including the 113 instrument tests. TypeScript and the Vite production build passed. The build emits independent capture, sweep and teaching workers.
 
 | Suite | Passed | Main checks |
 | --- | ---: | --- |
@@ -29,6 +29,7 @@ For production UI verification, start `npm run preview -- --host 127.0.0.1 --por
 | [IQ lessons](src/tests/iq-learning.test.ts) | 20 | Mixing, signed frequency, decisions, BER, EVM, pulse shaping and ten challenges |
 | [Cancellation lessons](src/tests/cancel-learning.test.ts) | 17 | Reference error, echoes, tracking, conversion and ten challenges |
 | [Course integration](src/tests/course.test.ts) | 31 | Routing, equation rendering, example settings, lab configuration and FFT readings |
+| [Responsiveness](src/tests/responsiveness.test.ts) | 3 | Continuous slider input, stale responses, zero-copy access to non-enumerable capture data |
 
 ## Teaching checks
 

@@ -69,3 +69,26 @@ export const plotNames = [
   'Signal path',
 ] as const
 export type Plot = (typeof plotNames)[number]
+
+// React's development profiler enumerates changed props, including each IQ
+// sample. Keep the large payload private and share it without copying it.
+export class CaptureView implements Capture {
+  readonly #capture: Capture
+
+  constructor(capture: Capture) {
+    this.#capture = capture
+  }
+
+  get config() {
+    return this.#capture.config
+  }
+  get settings() {
+    return this.#capture.settings
+  }
+  get result() {
+    return this.#capture.result
+  }
+  get analysis() {
+    return this.#capture.analysis
+  }
+}

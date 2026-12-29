@@ -18,11 +18,12 @@ import {
   TriangleAlert,
   Shuffle,
 } from 'lucide-react'
+import { latest } from './simulation/latest'
 import { Sidebar } from './components/Controls'
 import { Workspace, layouts } from './components/Workspace'
 import { Details, download } from './components/Details'
 import { IconButton, Select, Num, fmt, berText } from './components/fields'
-import { initialPlots, type Drawer, type Capture, type PlotOptions } from './components/state'
+import { CaptureView, initialPlots, type Drawer, type Capture, type PlotOptions } from './components/state'
 import { type History } from './components/plots'
 import { Experiments } from './experiments/Experiments'
 import { preset, presetNames, validateConfig } from './simulation/presets'
@@ -56,7 +57,11 @@ export default function Instrument({
     [error, fail] = useState('')
   const [epoch, clear] = useState(0)
   const file = useRef<HTMLInputElement>(null)
-  const worker = useRef<Worker | null>(null)
+  type Job = { config: Config; settings: PlotOptions['analysis']; epoch: number }
+  type Reply = { id: number } & (Capture | { error: string })
+  const submit = useRef<((job: Job) => void) | null>(null)
+  const generation = useRef(0)
+  const last = useRef<Config | null>(null)
   function show(key: Drawer) {
     setDrawer(key)
     if (key === 'Export IQ') run(false)
@@ -124,40 +129,38 @@ export default function Instrument({
   }, [drawer])
   useEffect(() => {
     const w = new Worker(new URL('./simulation/scope.worker.ts', import.meta.url), { type: 'module' })
-    worker.current = w
     w.onerror = (ev) => {
       fail(ev.message || 'DSP worker unavailable')
       wait(false)
       run(false)
     }
-    return () => w.terminate()
-  }, [])
-  const ticket = useRef(0),
-    last = useRef<Config | null>(null)
-  useEffect(() => {
-    const w = worker.current!,
-      id = ++ticket.current
-    wait(true)
-    fail('')
-    const dispatch = setTimeout(() => {
-      w.onmessage = ({ data: packet }) => {
-        if (packet.id !== ticket.current) return
-        wait(false)
-        if (packet.error) {
+    submit.current = latest<Job, Reply>(w, (job, packet, settled) => {
+      if (job.epoch !== generation.current) return
+      if (settled) wait(false)
+      if ('error' in packet) {
+        if (settled) {
           fail(packet.error)
           run(false)
-          return
         }
-        const d = packet as Capture
-        capture(d)
-        if (last.current !== c) {
-          log((h) => [...h.slice(-127), d.result.metrics])
-          last.current = c
-        }
+        return
       }
-      w.postMessage({ config: c, settings: plots.analysis, id })
-    }, 22)
-    return () => clearTimeout(dispatch)
+      const d = new CaptureView(packet)
+      capture(d)
+      if (settled && last.current !== job.config) {
+        log((h) => [...h.slice(-127), d.result.metrics])
+        last.current = job.config
+      }
+    })
+    return () => {
+      w.terminate()
+      submit.current = null
+    }
+  }, [])
+  useEffect(() => {
+    generation.current = epoch
+    wait(true)
+    fail('')
+    submit.current?.({ config: c, settings: plots.analysis, epoch })
   }, [c, plots.analysis, epoch])
   useEffect(() => {
     if (!running || busy) return

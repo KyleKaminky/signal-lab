@@ -19,6 +19,12 @@ URL=http://127.0.0.1:4173/ npm run test:browser
 
 The scripts use a new headless Chrome profile. To use Playwright Chromium, run `npx playwright install chromium` once and set `CHANNEL=chromium` for the tests. With no URL override, both scripts target the development server on port 5173. Output goes to a fresh temporary directory. Check [validation](../VALIDATION.md) for the assumptions and numerical tolerances.
 
+## Check slider and pointer responsiveness
+
+Run `node scripts/check-responsiveness.mjs` with the development server up. Repeat against the production preview with `URL=http://127.0.0.1:4173/ node scripts/check-responsiveness.mjs`. The test drives the Phase error and JSR sliders and compares pointer movement on a paused spectrum with movement during a capture. It counts distinct measurement updates and reports the largest interval between animation callbacks. These are browser measurements, separate from the DSP timer in the footer. Compare runs on the same machine, at the same pixel ratio. Timing figures depend on system load.
+
+The worker accepts one active job and keeps the newest pending settings. A completed preview can update plots during a drag. Only the settled result enters capture history or scores a challenge. Keep large buffers behind the getters on `CaptureView` so development profiling does not enumerate each IQ sample.
+
 ## Update documentation images
 
 The browser scripts print their output directories. The learning suite produces `opening.png`, `IQ.png` and `lesson-22.png`. Review the traces, then copy the images to `docs/images/` as `reading-a-wave.png`, `rotating-arrow.png` and `phase-error.png`. The instrument suite produces `initial.png` and `complete.png` for `docs/results/workspace.png` and `docs/results/experiments.png`. Keep the trial data and sweep setup paired.
